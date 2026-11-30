@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Gradebook — Instructor dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Gradebook home"><span class="brand-mark">▦</span><span>gradebook<span class="brand-dot">.</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span aria-hidden="true">▧</span> Overview</a>
+        <a class="nav-link" href="#gradebook"><span aria-hidden="true">▤</span> Gradebook</a>
+        <a class="nav-link" href="#students"><span aria-hidden="true">♙</span> Students</a>
+        <a class="nav-link" href="#assignments"><span aria-hidden="true">◇</span> Assignments</a>
+      </nav>
+      <div class="side-bottom"><div class="side-avatar">✦</div><div><strong>Instructor workspace</strong><small>Made for better learning</small></div></div>
+    </aside>
+
+    <main id="overview" class="main">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div><div class="top-right"><span class="live-dot"></span> Instructor dashboard <span class="avatar">IN</span></div></header>
+      <div class="content">
+        <div class="welcome"><div><div class="eyebrow"><span>✦</span> YOUR CLASS AT A GLANCE</div><h1>Welcome to your gradebook<span>.</span></h1><p>All the little details that add up to big progress.</p></div><button class="button primary" type="button" data-open="assignment-dialog"><span>＋</span> New assignment</button></div>
+
+        <section class="stats" aria-label="Class overview">
+          <article class="stat-card"><div class="stat-top"><span>Total students</span><span class="stat-icon purple">♙</span></div><div class="stat-value" id="student-count">—</div><div class="stat-note"><span class="note-dot purple-dot"></span> Students enrolled</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Assignments</span><span class="stat-icon blue">▤</span></div><div class="stat-value" id="assignment-count">—</div><div class="stat-note"><span class="note-dot blue-dot"></span> Total assignments</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Class average</span><span class="stat-icon peach">↗</span></div><div class="stat-value" id="class-average">—</div><div class="stat-note"><span class="note-dot peach-dot"></span> Across graded work</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Grades entered</span><span class="stat-icon green">✓</span></div><div class="stat-value" id="grade-count">—</div><div class="stat-note"><span class="note-dot green-dot"></span> Of all possible grades</div></article>
+        </section>
+
+        <section class="grade-section" id="gradebook">
+          <div class="section-heading"><div><div class="eyebrow muted">THE BIG PICTURE</div><h2>Gradebook <span class="heading-spark">✳</span></h2><p>Track progress, one assignment at a time.</p></div><button class="button secondary" type="button" data-open="student-dialog"><span>＋</span> Add student</button></div>
+          <div class="table-card"><div class="table-toolbar"><div><h3>Student performance <span class="count-badge" id="table-count">0 students</span></h3><p>Click a grade to add or edit points.</p></div><label class="search"><span aria-hidden="true">⌕</span><span class="sr-only">Search students</span><input id="search" type="search" placeholder="Search students..."></label></div>
+            <div id="status" class="status" role="status" aria-live="polite">Loading your gradebook…</div>
+            <div class="table-scroll"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
+            <div class="table-footer"><span id="table-summary">Your class, all in one place.</span><span>Grades save automatically <span class="footer-spark">✦</span></span></div>
+          </div>
+        </section>
+
+        <div class="management-grid">
+          <section class="manage-card" id="students"><div class="manage-heading"><div><div class="eyebrow muted">YOUR PEOPLE</div><h2>Students</h2><p>The learners in your class.</p></div><button class="icon-button add" type="button" data-open="student-dialog" aria-label="Add student">＋</button></div><div id="student-list" class="manage-list"></div></section>
+          <section class="manage-card" id="assignments"><div class="manage-heading"><div><div class="eyebrow muted">THE WORK</div><h2>Assignments</h2><p>Everything you're working towards.</p></div><button class="icon-button add" type="button" data-open="assignment-dialog" aria-label="Add assignment">＋</button></div><div id="assignment-list" class="manage-list"></div></section>
+        </div>
+        <footer>Made for the moments that matter. <span>✳</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="student-dialog"><form id="student-form"><div class="dialog-head"><div><div class="eyebrow muted">GROW YOUR CLASS</div><h2>Add a student</h2></div><button type="button" class="icon-button close" data-close aria-label="Close dialog">×</button></div><p>Add a learner to your gradebook.</p><label>Name<input name="name" required maxlength="200" autocomplete="name" placeholder="e.g. Alex Morgan"></label><label>Email<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="alex@example.com"></label><div class="form-error" role="alert"></div><div class="dialog-actions"><button class="button secondary" type="button" data-close>Cancel</button><button class="button primary" type="submit">Add student</button></div></form></dialog>
+  <dialog id="assignment-dialog"><form id="assignment-form"><div class="dialog-head"><div><div class="eyebrow muted">LET'S GET LEARNING</div><h2>New assignment</h2></div><button type="button" class="icon-button close" data-close aria-label="Close dialog">×</button></div><p>Create an assignment for your class.</p><label>Assignment title<input name="title" required maxlength="200" placeholder="e.g. Chapter one quiz"></label><div class="form-row"><label>Maximum points<input name="maxPoints" type="number" min="0.01" step="any" required placeholder="100"></label><label>Due date<input name="dueDate" type="date" required></label></div><div class="form-error" role="alert"></div><div class="dialog-actions"><button class="button secondary" type="button" data-close>Cancel</button><button class="button primary" type="submit">Create assignment</button></div></form></dialog>
+</body>
+</html>
